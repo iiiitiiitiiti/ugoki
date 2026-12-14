@@ -1,0 +1,63 @@
+/* 枠に名前と tabindex を付け、キーボードでも横へ送れるようにしている */
+.m-spec-table {
+  --color-text: light-dark(#1d1c22, #ecebf2);
+  --color-line: light-dark(#d6d4cc, #3a3942);
+  --color-surface: light-dark(#ffffff, #26262e);
+  --color-head: light-dark(#f1f0ec, #31303a);
+  --color-accent: light-dark(#4357d1, #95a3ff);
+
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 560px;
+  margin: 0 auto;
+  overflow-x: auto;
+  border: 1px solid var(--color-line);
+  border-radius: 8px;
+  background: var(--color-surface);
+  color: var(--color-text);
+}
+
+.m-spec-table:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+/* 線をまとめる collapse にすると、残した列の線だけ一緒に流れてしまう */
+.m-spec-table__table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 12px;
+  line-height: 1.5;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.m-spec-table__head,
+.m-spec-table__data {
+  min-width: 88px;
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--color-line);
+}
+
+.m-spec-table__table tbody tr:last-child > * {
+  border-bottom: 0;
+}
+
+.m-spec-table__head {
+  background: var(--color-head);
+  font-weight: 700;
+}
+
+.m-spec-table__data {
+  font-variant-numeric: tabular-nums;
+}
+
+.m-spec-table__head--row {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  min-width: 0;
+  border-right: 1px solid var(--color-line);
+  text-align: left;
+}

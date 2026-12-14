@@ -1,0 +1,86 @@
+/* 「必須」は input の required が読み上げに伝えるので、印は HTML 側で aria-hidden にしている */
+.m-fields {
+  --color-text: light-dark(#1d1c22, #ecebf2);
+  --color-line: light-dark(#8c8a94, #7d7b88);
+  --color-surface: light-dark(#ffffff, #26262e);
+  --color-accent: light-dark(#4357d1, #95a3ff);
+  --color-error: light-dark(#b3261e, #ffb4a8);
+  --color-error-surface: light-dark(#fff5f4, #3a2523);
+  --color-on-error: light-dark(#ffffff, #410e0b);
+
+  display: grid;
+  gap: 16px;
+  width: 100%;
+  max-width: 400px;
+  margin: 0 auto;
+  color: var(--color-text);
+}
+
+.m-fields__label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 4px;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.m-fields__required {
+  padding: 0 4px;
+  border-radius: 4px;
+  background: var(--color-error);
+  color: var(--color-on-error);
+  font-size: 11px;
+}
+
+/* 文字を 16px より小さくすると、iPhone は入力のたびに画面を拡大する */
+.m-fields__input {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  height: 44px;
+  padding: 0 12px;
+  border: 1px solid var(--color-line);
+  border-radius: 8px;
+  background: var(--color-surface);
+  color: inherit;
+  font: inherit;
+  font-size: 16px;
+}
+
+.m-fields__input:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+.m-fields__input[aria-invalid="true"] {
+  border-color: var(--color-error);
+  background: var(--color-error-surface);
+}
+
+.m-fields__error {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin: 4px 0 0;
+  color: var(--color-error);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+/* 色の見分けにくい人にも誤りと分かるよう、文の頭に印を置く。印は読み上げない */
+.m-fields__error::before {
+  content: "!";
+  content: "!" / "";
+  flex-shrink: 0;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--color-error);
+  color: var(--color-on-error);
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 14px;
+  text-align: center;
+}

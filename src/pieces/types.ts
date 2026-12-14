@@ -7,7 +7,10 @@ export type Category =
   | 'loop'
   | 'heading'
   | 'news'
+  | 'card'
+  | 'list'
   | 'table'
+  | 'form'
   | 'navigation';
 
 /** 一覧のタブ。動きのある分類と、動きを付けない部品の分類を分ける */

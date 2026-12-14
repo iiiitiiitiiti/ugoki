@@ -1,0 +1,95 @@
+.m-history {
+  --color-text: light-dark(#1d1c22, #ecebf2);
+  --color-line: light-dark(#d6d4cc, #3a3942);
+  --color-accent: light-dark(#4357d1, #95a3ff);
+  /* 点の大きさと、年の1行の高さ。点と線の位置はこの2つから決まる */
+  --dot: 9px;
+  --row: 24px;
+  --gap: 16px;
+
+  container-type: inline-size;
+  width: 100%;
+  max-width: 560px;
+  margin: 0 auto;
+  padding: 0;
+  list-style: none;
+  color: var(--color-text);
+  font-size: 14px;
+  line-height: var(--row);
+}
+
+.m-history__item {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  column-gap: 16px;
+  padding-left: 24px;
+}
+
+.m-history__item + .m-history__item {
+  margin-top: var(--gap);
+}
+
+.m-history__item::before {
+  content: "";
+  position: absolute;
+  top: calc((var(--row) - var(--dot)) / 2);
+  left: 0;
+  width: var(--dot);
+  height: var(--dot);
+  border-radius: 50%;
+  background: var(--color-accent);
+}
+
+/* 点の下から次の点の上まで線を引く。最後の年の下には引かない */
+.m-history__item:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: calc((var(--row) + var(--dot)) / 2 + 4px);
+  bottom: calc((var(--row) - var(--dot)) / -2 - var(--gap) + 4px);
+  left: calc((var(--dot) - 1px) / 2);
+  width: 1px;
+  background: var(--color-line);
+}
+
+.m-history__year,
+.m-history__text {
+  margin: 0;
+}
+
+.m-history__year {
+  color: var(--color-accent);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+@container (min-width: 480px) {
+  .m-history__item {
+    grid-template-columns: 1fr 1fr;
+    column-gap: 48px;
+    padding-left: 0;
+  }
+
+  .m-history__item::before {
+    left: calc(50% - var(--dot) / 2);
+  }
+
+  .m-history__item:not(:last-child)::after {
+    left: calc(50% - 0.5px);
+  }
+
+  .m-history__year,
+  .m-history__text {
+    grid-column: 1;
+    text-align: right;
+  }
+
+  .m-history__item:nth-child(even) > * {
+    grid-column: 2;
+    text-align: left;
+  }
+
+  .m-history__year {
+    font-size: 18px;
+  }
+}
