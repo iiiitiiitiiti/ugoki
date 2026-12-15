@@ -1,0 +1,73 @@
+/* 塗った色が見える範囲の、左の端と右の端。transition で動かせるよう、値の型を登録しておく */
+@property --m-fill-button-left {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 100%;
+}
+
+@property --m-fill-button-right {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 100%;
+}
+
+.m-fill-button {
+  --duration: 400ms;
+  --ease: cubic-bezier(0.65, 0, 0.35, 1);
+  --color-surface: light-dark(#ffffff, #26262e);
+  --color-accent: light-dark(#4357d1, #95a3ff);
+  --color-on-accent: light-dark(#ffffff, #141418);
+
+  position: relative;
+  display: inline-block;
+  overflow: hidden;
+  padding: 12px 24px;
+  border: 2px solid var(--color-accent);
+  border-radius: 999px;
+  background: var(--color-surface);
+  color: var(--color-accent);
+  font-weight: 700;
+  text-align: center;
+  text-decoration: none;
+}
+
+.m-fill-button:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 4px;
+}
+
+/* 塗った色と白い文字を1枚にして重ね、見える範囲だけを切り取る。色と文字の境目がずれない */
+/* 離したときは、左の端が右へ進んで抜ける。右の端は、抜け終わってから閉じる */
+.m-fill-button__fill {
+  position: absolute;
+  inset: 0;
+  /* 余白を元のボタンと同じにし、幅を広げても折り返しても文字が重なるようにする */
+  padding: inherit;
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+  /* 予備の値 100% は、@property に対応していないブラウザで塗りを隠しておくため */
+  clip-path: inset(0 var(--m-fill-button-right, 100%) 0 var(--m-fill-button-left, 100%));
+  transition:
+    --m-fill-button-left var(--duration) var(--ease),
+    --m-fill-button-right 0s var(--duration);
+}
+
+/* 乗せたときは、左の端をすぐ左へ戻し、右の端が右へ進んで塗る */
+/* タッチ端末でタップ後に色が残らないよう、ホバーできる端末だけに付ける */
+@media (hover: hover) {
+  .m-fill-button:hover .m-fill-button__fill {
+    --m-fill-button-left: 0%;
+    --m-fill-button-right: 0%;
+    transition:
+      --m-fill-button-left 0s,
+      --m-fill-button-right var(--duration) var(--ease);
+  }
+}
+
+.m-fill-button:focus-visible .m-fill-button__fill {
+  --m-fill-button-left: 0%;
+  --m-fill-button-right: 0%;
+  transition:
+    --m-fill-button-left 0s,
+    --m-fill-button-right var(--duration) var(--ease);
+}

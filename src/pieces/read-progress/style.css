@@ -1,0 +1,59 @@
+.m-read {
+  --bar-height: 4px;
+  --color-text: light-dark(#1d1c22, #ecebf2);
+  --color-surface: light-dark(#ffffff, #26262e);
+  --color-accent: light-dark(#4357d1, #95a3ff);
+
+  width: 100%;
+  max-width: 320px;
+  margin: 0 auto;
+  border-radius: 12px;
+  background: var(--color-surface);
+  color: var(--color-text);
+  /* バーの伸びを、記事が画面のどこにいるかで決める */
+  view-timeline: --m-read block;
+}
+
+/* スクロール連動に対応していないブラウザでは、幅 0 のまま出さない */
+.m-read__bar {
+  position: sticky;
+  top: 0;
+  height: var(--bar-height);
+  background: var(--color-accent);
+  transform-origin: left;
+  scale: 0 1;
+}
+
+@keyframes m-read-grow {
+  to {
+    scale: 1 1;
+  }
+}
+
+/* contain の範囲は、記事の頭が画面の上端に着いてから、記事の終わりが画面の下端に着くまで */
+@supports (animation-timeline: view()) {
+  .m-read__bar {
+    animation: m-read-grow linear both;
+    animation-timeline: --m-read;
+    animation-range: contain 0% contain 100%;
+  }
+}
+
+.m-read__body {
+  display: grid;
+  gap: 16px;
+  padding: 24px 16px 32px;
+}
+
+.m-read__title {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.m-read__text {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.7;
+  word-break: auto-phrase;
+}

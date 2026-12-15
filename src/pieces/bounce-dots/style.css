@@ -1,0 +1,65 @@
+.m-bounce-dots {
+  /* --duration は1つの点が跳ねて次に跳ねるまでの時間。--ease は上がるとき、--ease-fall は落ちるときの緩急 */
+  --duration: 1200ms;
+  --ease: cubic-bezier(0.33, 1, 0.68, 1);
+  --ease-fall: cubic-bezier(0.32, 0, 0.67, 0);
+  /* 隣の点が跳ね始めるまでの遅れ */
+  --stagger: 150ms;
+  --jump: 12px;
+  --size: 12px;
+  --color-accent: light-dark(#4357d1, #95a3ff);
+
+  position: relative;
+  display: flex;
+  gap: 8px;
+  /* 跳ねた点がはみ出さないよう、上に跳ぶ高さの分をあけておく */
+  padding-top: var(--jump);
+}
+
+.m-bounce-dots__dot {
+  width: var(--size);
+  height: var(--size);
+  border-radius: 50%;
+  background: var(--color-accent);
+  /* backwards を付け、自分の番を待つ間も薄い色にしておく */
+  animation: m-bounce-dots-jump var(--duration) infinite backwards;
+}
+
+.m-bounce-dots__dot:nth-child(2) {
+  animation-delay: var(--stagger);
+}
+
+.m-bounce-dots__dot:nth-child(3) {
+  animation-delay: calc(var(--stagger) * 2);
+}
+
+/* 跳ねるのは前半だけで、残りは次の番を待つ */
+@keyframes m-bounce-dots-jump {
+  0% {
+    opacity: 0.4;
+    translate: 0 0;
+    animation-timing-function: var(--ease);
+  }
+
+  25% {
+    opacity: 1;
+    translate: 0 calc(var(--jump) * -1);
+    animation-timing-function: var(--ease-fall);
+  }
+
+  50%,
+  100% {
+    opacity: 0.4;
+    translate: 0 0;
+  }
+}
+
+/* 見た目には出さず、読み上げにだけ伝える */
+.m-bounce-dots__label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
