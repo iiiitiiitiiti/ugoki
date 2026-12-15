@@ -1,0 +1,128 @@
+.m-submit {
+  --duration: 280ms;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --distance: 8px;
+  /* 点が1回明滅する時間と、隣の点が遅れる時間 */
+  --blink: 900ms;
+  --stagger: 150ms;
+  --color-accent: light-dark(#4357d1, #95a3ff);
+  --color-on-accent: light-dark(#ffffff, #141418);
+
+  position: relative;
+  display: inline-block;
+}
+
+/* 3つの中身を同じ場所に重ね、幅をいちばん長い「送信しました」に合わせる。切り替わってもボタンの幅が変わらない */
+.m-submit__button {
+  display: grid;
+  place-items: center;
+  height: 48px;
+  padding: 0 32px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.m-submit__button[aria-disabled="true"] {
+  cursor: default;
+}
+
+.m-submit__button:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+}
+
+.m-submit__label,
+.m-submit__dots,
+.m-submit__done {
+  grid-area: 1 / 1;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  opacity: 0;
+  transition:
+    opacity var(--duration) var(--ease),
+    translate var(--duration) var(--ease);
+}
+
+.m-submit[data-state="idle"] .m-submit__label,
+.m-submit[data-state="sending"] .m-submit__dots,
+.m-submit[data-state="done"] .m-submit__done {
+  opacity: 1;
+}
+
+/* 出番を終えたものは上へ抜け、次の出番を待つものは下に控える */
+.m-submit[data-state="sending"] .m-submit__label,
+.m-submit[data-state="done"] .m-submit__dots,
+.m-submit[data-state="idle"] .m-submit__done {
+  translate: 0 calc(var(--distance) * -1);
+}
+
+.m-submit[data-state="done"] .m-submit__label,
+.m-submit[data-state="idle"] .m-submit__dots,
+.m-submit[data-state="sending"] .m-submit__done {
+  translate: 0 var(--distance);
+}
+
+.m-submit__dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: 0.35;
+}
+
+.m-submit[data-state="sending"] .m-submit__dot {
+  animation: m-submit-blink var(--blink) infinite backwards;
+}
+
+.m-submit[data-state="sending"] .m-submit__dot:nth-child(2) {
+  animation-delay: var(--stagger);
+}
+
+.m-submit[data-state="sending"] .m-submit__dot:nth-child(3) {
+  animation-delay: calc(var(--stagger) * 2);
+}
+
+@keyframes m-submit-blink {
+  0%,
+  60%,
+  100% {
+    opacity: 0.35;
+  }
+
+  30% {
+    opacity: 1;
+  }
+}
+
+/* チェックは左から切り取りを開いて、描かれるように見せる。隠すのは「送信しました」が消え終わってから */
+.m-submit__check {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  clip-path: inset(0 100% 0 0);
+  transition: clip-path 0s var(--duration);
+}
+
+.m-submit[data-state="done"] .m-submit__check {
+  clip-path: inset(0);
+  transition: clip-path var(--duration) var(--ease) calc(var(--duration) * 0.6);
+}
+
+/* 見た目には出さず、読み上げにだけ伝える */
+.m-submit__status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

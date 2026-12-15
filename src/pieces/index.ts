@@ -27,6 +27,7 @@ export const categories: { id: Category; label: string; group: Group }[] = [
   { id: 'list', label: 'リスト', group: 'static' },
   { id: 'table', label: '表', group: 'static' },
   { id: 'form', label: 'フォーム', group: 'static' },
+  { id: 'button', label: 'ボタン', group: 'static' },
   { id: 'navigation', label: 'ナビゲーション', group: 'static' },
 ];
 

@@ -1,0 +1,74 @@
+.m-skeleton {
+  /* --duration は光が左端から右端へ渡りきるまでの時間 */
+  --duration: 1600ms;
+  --ease: cubic-bezier(0.4, 0, 0.6, 1);
+  --color-line: light-dark(#d6d4cc, #3a3942);
+  --color-surface: light-dark(#ffffff, #26262e);
+  --color-placeholder: light-dark(#e9e7e1, #34333c);
+  --color-shine: light-dark(#f7f6f2, #474650);
+
+  /* 光の幅と動く距離を、この枠の幅を基準に決める */
+  container-type: inline-size;
+  position: relative;
+  box-sizing: border-box;
+  display: grid;
+  gap: 12px;
+  width: 100%;
+  max-width: 320px;
+  margin: 0 auto;
+  padding: 16px;
+  border: 1px solid var(--color-line);
+  border-radius: 12px;
+  background: var(--color-surface);
+}
+
+.m-skeleton__image,
+.m-skeleton__line {
+  position: relative;
+  overflow: hidden;
+  background: var(--color-placeholder);
+}
+
+.m-skeleton__image {
+  aspect-ratio: 8 / 3;
+  border-radius: 8px;
+}
+
+.m-skeleton__line {
+  width: 80%;
+  height: 12px;
+  border-radius: 6px;
+}
+
+.m-skeleton__line:nth-of-type(3) {
+  width: 55%;
+}
+
+/* 光は形ごとに置く。どの形も左端がそろっているので、同じ幅・同じ距離で動かせば1本の光に見える */
+.m-skeleton__image::after,
+.m-skeleton__line::after {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  left: 0;
+  width: 40cqw;
+  background: linear-gradient(90deg, transparent, var(--color-shine), transparent);
+  translate: -40cqw 0;
+  animation: m-skeleton-shine var(--duration) var(--ease) infinite;
+}
+
+@keyframes m-skeleton-shine {
+  to {
+    translate: 100cqw 0;
+  }
+}
+
+/* 見た目には出さず、読み上げにだけ伝える */
+.m-skeleton__label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

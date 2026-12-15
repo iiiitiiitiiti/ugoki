@@ -1,0 +1,101 @@
+/* list-style を消すと、Safari の読み上げがリストとして扱わなくなる。HTML の role="list" はそのために付けている */
+.m-steps {
+  /* 番号の丸の大きさと、手順どうしの間隔。丸と線の位置はこの2つから決まる */
+  --circle: 24px;
+  --gap: 16px;
+  --color-text: light-dark(#1d1c22, #ecebf2);
+  --color-muted: light-dark(#5f5d68, #a6a4b0);
+  --color-line: light-dark(#d6d4cc, #3a3942);
+  --color-accent: light-dark(#4357d1, #95a3ff);
+
+  container-type: inline-size;
+  display: flex;
+  flex-wrap: wrap;
+  row-gap: var(--gap);
+  width: 100%;
+  max-width: 560px;
+  margin: 0 auto;
+  padding: 0;
+  list-style: none;
+  counter-reset: m-steps;
+  color: var(--color-text);
+}
+
+.m-steps__item {
+  position: relative;
+  flex: 1 1 100%;
+  box-sizing: border-box;
+  padding-left: calc(var(--circle) + 12px);
+  counter-increment: m-steps;
+}
+
+/* 番号は CSS のカウンターで出す。読み上げにも数字が伝わる */
+.m-steps__item::before {
+  content: counter(m-steps);
+  position: absolute;
+  top: 0;
+  left: 0;
+  box-sizing: border-box;
+  width: var(--circle);
+  height: var(--circle);
+  border: 2px solid var(--color-accent);
+  border-radius: 50%;
+  color: var(--color-accent);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: calc(var(--circle) - 4px);
+  text-align: center;
+}
+
+/* 丸の下から次の丸の上まで線を引く。最後の手順の先には引かない */
+.m-steps__item:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: calc(var(--circle) + 4px);
+  bottom: calc(var(--gap) * -1 + 4px);
+  left: calc(var(--circle) / 2 - 0.5px);
+  width: 1px;
+  background: var(--color-line);
+}
+
+.m-steps__title,
+.m-steps__text {
+  margin: 0;
+}
+
+.m-steps__title {
+  font-size: 14px;
+  font-weight: 700;
+  line-height: var(--circle);
+}
+
+.m-steps__text {
+  color: var(--color-muted);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+@container (min-width: 480px) {
+  .m-steps__item {
+    flex-basis: 0;
+    padding: calc(var(--circle) + 8px) 8px 0;
+    text-align: center;
+  }
+
+  .m-steps__item::before {
+    left: calc(50% - var(--circle) / 2);
+  }
+
+  /* 丸の右から次の丸の左まで線を引く */
+  .m-steps__item:not(:last-child)::after {
+    top: calc(var(--circle) / 2 - 0.5px);
+    bottom: auto;
+    left: calc(50% + var(--circle) / 2 + 4px);
+    width: calc(100% - var(--circle) - 8px);
+    height: 1px;
+  }
+
+  .m-steps__title {
+    line-height: 1.5;
+  }
+}

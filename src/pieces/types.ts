@@ -11,6 +11,7 @@ export type Category =
   | 'list'
   | 'table'
   | 'form'
+  | 'button'
   | 'navigation';
 
 /** 一覧のタブ。動きのある分類と、動きを付けない部品の分類を分ける */

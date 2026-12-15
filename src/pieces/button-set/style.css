@@ -1,0 +1,91 @@
+.m-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  max-width: 280px;
+  margin: 0 auto;
+}
+
+/* 色はボタンそのものに持たせる。並べる枠（.m-buttons）なしで1つだけ使える。a 要素に付けても同じ見た目になる */
+.m-button {
+  --color-accent: light-dark(#4357d1, #95a3ff);
+  --color-accent-strong: light-dark(#3142ad, #b5bfff);
+  --color-accent-soft: light-dark(#eceefb, #2e3252);
+  --color-on-accent: light-dark(#ffffff, #141418);
+  --color-disabled: light-dark(#e9e7e1, #34333c);
+  --color-on-disabled: light-dark(#8c8a94, #7d7b88);
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  min-height: 44px;
+  padding: 0 24px;
+  border: 2px solid transparent;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--color-accent);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.4;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.m-button--primary {
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+}
+
+.m-button--secondary {
+  border-color: var(--color-accent);
+}
+
+.m-button--text {
+  padding: 0 12px;
+}
+
+.m-button:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+/* 乗せたときの色は、時間をかけずに切り替える */
+@media (hover: hover) {
+  .m-button--primary:hover {
+    background: var(--color-accent-strong);
+  }
+
+  .m-button--secondary:hover {
+    background: var(--color-accent-soft);
+  }
+
+  .m-button--text:hover {
+    text-decoration: underline;
+  }
+}
+
+.m-button--primary:focus-visible {
+  background: var(--color-accent-strong);
+}
+
+.m-button--secondary:focus-visible {
+  background: var(--color-accent-soft);
+}
+
+.m-button--text:focus-visible {
+  text-decoration: underline;
+}
+
+/* 押せない状態は、どの種類も同じ灰色にする。乗せたときの色より後ろに書いて、色が変わらないようにする */
+/* a 要素には disabled が無いので、aria-disabled="true" でも同じ見た目にする */
+.m-button:disabled,
+.m-button[aria-disabled="true"] {
+  border-color: transparent;
+  background: var(--color-disabled);
+  color: var(--color-on-disabled);
+  text-decoration: none;
+  cursor: not-allowed;
+}

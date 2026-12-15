@@ -1,0 +1,119 @@
+/* 「必須」は input の required が読み上げに伝えるので、印は HTML 側で aria-hidden にしている */
+.m-choices {
+  --color-text: light-dark(#1d1c22, #ecebf2);
+  --color-line: light-dark(#8c8a94, #7d7b88);
+  --color-surface: light-dark(#ffffff, #26262e);
+  --color-accent: light-dark(#4357d1, #95a3ff);
+  --color-on-accent: light-dark(#ffffff, #141418);
+  --color-error: light-dark(#b3261e, #ffb4a8);
+  --color-on-error: light-dark(#ffffff, #410e0b);
+
+  display: grid;
+  gap: 12px;
+  width: 100%;
+  max-width: 400px;
+  margin: 0 auto;
+  color: var(--color-text);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.m-choices__group {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.m-choices__legend {
+  margin-bottom: 4px;
+  padding: 0;
+  font-weight: 700;
+}
+
+.m-choices__required {
+  margin-left: 8px;
+  padding: 0 4px;
+  border-radius: 4px;
+  background: var(--color-error);
+  color: var(--color-on-error);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.m-choices__options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 16px;
+}
+
+/* 文字も押せる範囲に入れ、高さを取って指で押しやすくする */
+.m-choices__option {
+  display: flex;
+  align-items: center;
+  /* 押せる範囲を文字の終わりまでにする。行の右の空きを押しても切り替わらない */
+  justify-self: start;
+  min-height: 28px;
+  cursor: pointer;
+}
+
+/* ブラウザの見た目を外して描き直す。input そのものは残すので、キーボードと読み上げはそのまま使える */
+.m-choices__input {
+  appearance: none;
+  display: grid;
+  place-content: center;
+  flex-shrink: 0;
+  box-sizing: border-box;
+  width: 18px;
+  height: 18px;
+  margin: 0 8px 0 0;
+  border: 1px solid var(--color-line);
+  border-radius: 4px;
+  background: var(--color-surface);
+  cursor: pointer;
+}
+
+.m-choices__input[type="radio"] {
+  border-radius: 50%;
+}
+
+.m-choices__input:checked {
+  border-color: var(--color-accent);
+}
+
+.m-choices__input[type="radio"]:checked::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--color-accent);
+}
+
+.m-choices__input[type="checkbox"]:checked {
+  background: var(--color-accent);
+}
+
+/* チェックの印は、四角を多角形に切り取って描く */
+.m-choices__input[type="checkbox"]:checked::before {
+  content: "";
+  width: 10px;
+  height: 10px;
+  background: var(--color-on-accent);
+  clip-path: polygon(12% 46%, 0 60%, 40% 100%, 100% 20%, 86% 8%, 38% 72%);
+}
+
+.m-choices__input:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+/* 色を強制する表示（Windows のハイコントラスト）では描いた印が消えるので、ブラウザの見た目に戻す */
+@media (forced-colors: active) {
+  .m-choices__input {
+    appearance: auto;
+  }
+
+  .m-choices__input::before {
+    display: none;
+  }
+}

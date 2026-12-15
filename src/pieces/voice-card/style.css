@@ -1,0 +1,64 @@
+.m-voice {
+  --color-text: light-dark(#1d1c22, #ecebf2);
+  --color-muted: light-dark(#5f5d68, #a6a4b0);
+  --color-line: light-dark(#d6d4cc, #3a3942);
+  --color-surface: light-dark(#ffffff, #26262e);
+  --color-accent: light-dark(#4357d1, #95a3ff);
+
+  container-type: inline-size;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 16px;
+  border: 1px solid var(--color-line);
+  border-radius: 12px;
+  background: var(--color-surface);
+  color: var(--color-text);
+}
+
+.m-voice__mark {
+  display: block;
+  fill: var(--color-accent);
+}
+
+.m-voice__quote {
+  margin: 8px 0 0;
+}
+
+/* 語の切れ目で折り返す。lang="ja" のページで、対応しているブラウザにだけ効く */
+.m-voice__text {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.6;
+  word-break: auto-phrase;
+}
+
+.m-voice__person {
+  margin-top: 12px;
+  color: var(--color-muted);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.m-voice__name {
+  margin-right: 4px;
+  color: var(--color-text);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+@container (min-width: 400px) {
+  .m-voice__quote {
+    margin-top: 12px;
+  }
+
+  .m-voice__text {
+    font-size: 16px;
+    line-height: 1.7;
+  }
+
+  .m-voice__person {
+    margin-top: 16px;
+  }
+}

@@ -1,0 +1,136 @@
+.m-timeline {
+  --distance: 16px;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  /* 伸びる線の先がいる高さ。画面の上端からの割合で決める */
+  --line-at: 55%;
+  /* 点の大きさ・線の太さ・年の1行の高さ・次の年までの間隔。点と線の位置はこの4つから決まる */
+  --dot: 10px;
+  --line: 2px;
+  --row: 24px;
+  --gap: 32px;
+  --color-text: light-dark(#1d1c22, #ecebf2);
+  --color-line: light-dark(#d6d4cc, #3a3942);
+  --color-accent: light-dark(#4357d1, #95a3ff);
+
+  width: 100%;
+  max-width: 320px;
+  margin: 0 auto;
+  padding: 0;
+  list-style: none;
+  color: var(--color-text);
+  font-size: 14px;
+  line-height: var(--row);
+}
+
+/* 次の年までの間隔は余白で取る。項目の高さが「点から次の点まで」と同じになり、線の伸びと合う */
+/* 灰色の点と線は背景で描く。色の付いた点と線を、その上に重ねる */
+.m-timeline__item {
+  position: relative;
+  padding: 0 0 var(--gap) 24px;
+  background:
+    radial-gradient(circle closest-side, var(--color-line) 92%, transparent) 0 calc((var(--row) - var(--dot)) / 2) / var(--dot) var(--dot) no-repeat,
+    linear-gradient(var(--color-line), var(--color-line)) calc((var(--dot) - var(--line)) / 2) 0 / var(--line) 100% no-repeat;
+  /* 画面を --line-at の高さの線1本に見立てる。項目の頭がその線に着いてから、終わりが着くまでが範囲になる */
+  view-timeline: --m-timeline block;
+  view-timeline-inset: var(--line-at) calc(100% - var(--line-at));
+}
+
+/* 最初の点より上と、最後の点より下には線を引かない */
+.m-timeline__item:first-child {
+  background-position:
+    0 calc((var(--row) - var(--dot)) / 2),
+    calc((var(--dot) - var(--line)) / 2) calc(var(--row) / 2);
+}
+
+.m-timeline__item:last-child {
+  padding-bottom: 0;
+  background-size:
+    var(--dot) var(--dot),
+    var(--line) calc(var(--row) / 2);
+}
+
+.m-timeline__item::before {
+  content: "";
+  position: absolute;
+  z-index: 2;
+  top: calc((var(--row) - var(--dot)) / 2);
+  left: 0;
+  width: var(--dot);
+  height: var(--dot);
+  border-radius: 50%;
+  background: var(--color-accent);
+}
+
+.m-timeline__item:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  /* 色の線は次の項目へはみ出す。次の項目の灰色の線に隠れないよう、前へ出す */
+  z-index: 1;
+  top: calc(var(--row) / 2);
+  bottom: calc(var(--row) / -2);
+  left: calc((var(--dot) - var(--line)) / 2);
+  width: var(--line);
+  background: var(--color-accent);
+  transform-origin: top;
+}
+
+.m-timeline__year,
+.m-timeline__text {
+  margin: 0;
+}
+
+.m-timeline__year {
+  color: var(--color-accent);
+  font-size: 16px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes m-timeline-rise {
+  from {
+    opacity: 0;
+    translate: 0 var(--distance);
+  }
+}
+
+@keyframes m-timeline-line {
+  from {
+    scale: 1 0;
+  }
+}
+
+@keyframes m-timeline-dot {
+  from {
+    scale: 0;
+  }
+}
+
+/* スクロール連動に対応していないブラウザでは、最初から全部に色が付いた年表になる */
+@supports (animation-timeline: view()) {
+  .m-timeline__year,
+  .m-timeline__text {
+    animation: m-timeline-rise var(--ease) both;
+    animation-timeline: view();
+  }
+
+  .m-timeline__year {
+    animation-range: cover 0% cover 25%;
+  }
+
+  .m-timeline__text {
+    animation-range: cover 8% cover 33%;
+  }
+
+  .m-timeline__item::after {
+    animation: m-timeline-line linear both;
+    animation-timeline: --m-timeline;
+    animation-range: cover 0% cover 100%;
+  }
+
+  /* 線の先が点に着いてから、16px 進むあいだに点が広がる */
+  .m-timeline__item::before {
+    animation: m-timeline-dot var(--ease) both;
+    animation-timeline: --m-timeline;
+    animation-range: cover 0px cover 16px;
+  }
+}

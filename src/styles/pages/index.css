@@ -125,7 +125,7 @@
   }
 }
 
-@media (min-width: 1024px) {
+@media (min-width: 1120px) {
   .p-index__bar {
     display: flex;
     align-items: flex-end;
